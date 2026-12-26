@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story 💗</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <audio id="background-music" loop>
+        <source src="Assets/Music/Snowman - Sia (Best part).mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-button" class="music-button" type="button">
+        🎵
+    </button>
+
+    <div id="intro-overlay" class="intro-overlay">
+
+        <div class="intro-card" id="password-screen">
+            <div class="intro-icon">💗</div>
+
+            <p class="intro-label">A LITTLE QUESTION</p>
+
+            <h2 id="question-title">Ini siapa? 🥰</h2>
+
+            <p id="question-description">
+                Jawab pertanyaan ini dulu sebelum masuk.
+            </p>
+
+            <p id="password-error"></p>
+
+            <input
+                type="text"
+                id="password-input"
+                placeholder="Siapa namanya?"
+                autocomplete="off"
+            >
+
+            <button type="button" id="password-button">
+                Jawab ♡
+            </button>
+        </div>
+
+        <div class="intro-card loading-card" id="loading">
+
+            <div class="loading-heart">💗</div>
+
+            <h2>hehe haii cantik 💗</h2>
+
+            <div class="loading-bar">
+                <div class="loading-progress" id="progress-bar"></div>
+            </div>
+
+            <p id="loading-percent">0%</p>
+
+        </div>
+
+    </div>
+
+    <div id="hearts-container"></div>
+
+    <main class="main-container">
+
+        <section class="page active" id="page1">
+
+            <div class="letter-scene">
+
+                <div class="envelope">
+
+                    <div class="letter-paper">
+
+                        <div class="letter-content">
+
+                            <div class="letter-heart">💗</div>
+
+                            <p class="story-label">
+                                A SPECIAL MESSAGE FOR YOU
+                            </p>
+
+                            <h1>Haii Saskia Sayang! 💗</h1>
+
+                            <p class="letter-description">
+                                Ada sesuatu yang pengen aku kasih ke kamu.
+                            </p>
+
+                            <button class="next-button" id="startButton">
+                                Buka ^~^
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="envelope-back"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-front"></div>
+                    <div class="envelope-seal">💗</div>
+
+                </div>
+
+                <p class="envelope-caption">
+                    A LITTLE LETTER FOR YOU ♡
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="page" id="page2">
+
+            <div class="story-card">
+
+                <div class="story-icon">🌷</div>
+
+                <p class="story-label">CHAPTER 01</p>
+
+                <h1>Untuk Kamu</h1>
+
+                <p class="story-text">
+                    Terima kasih sudah hadir di hidupku. Mungkin aku nggak selalu bisa membuat harimu sempurna, tapi aku ingin selalu menjadi salah satu alasan di balik senyummu. Aku suka cara kamu tersenyum, tertawa, bercerita, bahkan hal-hal kecil yang mungkin nggak kamu sadari.
+                </p>
+
+                <button class="next-button" id="nextButton">
+                    Lanjut ♡
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="page" id="page3">
+
+            <div class="photo-side photo-left">
+                <img src="Assets/Images/foto1.jpg" alt="Foto 1">
+                <img src="Assets/Images/foto2.jpg" alt="Foto 2">
+                <img src="Assets/Images/foto3.jpg" alt="Foto 3">
+            </div>
+
+            <div class="photo-side photo-right">
+                <img src="Assets/Images/foto4.jpg" alt="Foto 4">
+                <img src="Assets/Images/foto5.jpg" alt="Foto 5">
+                <img src="Assets/Images/foto6.jpg" alt="Foto 6">
+            </div>
+
+            <div class="story-card">
+
+                <div class="story-icon">🫶</div>
+
+                <p class="story-label">CHAPTER 02</p>
+
+                <h1>Us</h1>
+
+                <p class="story-text">
+                    Every picture has a story, and every story has you. Di antara banyak hal indah dalam hidupku, salah satunya adalah kita. ♡
+                </p>
+
+                <button class="next-button" id="lastButton">
+                    Satu Lagi ♡
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="page" id="page4">
+
+            <div class="story-card">
+
+                <div class="story-icon">❤️</div>
+
+                <p class="story-label">MY LAST MESSAGE</p>
+
+                <h1>I Love You!</h1>
+
+                <p class="story-text">
+                    Kalau suatu hari kamu bertanya
+                    seberapa berartinya kamu untukku,
+                    jawabannya adalah lebih dari
+                    yang bisa aku jelaskan dengan kata-kata.
+
+                    <br><br>
+
+                    I love you, cantik. ❤️
+                </p>
+
+                <p class="special-date">
+                    26 • 07 • 2026 ♡
+                </p>
+
+                <p class="final-text">
+                    Forever with you ♡
+                </p>
+
+                <a
+                    href="https://wa.me/6285740766379"
+                    class="next-button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Hubungi aku yaa 💗
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const introOverlay = document.getElementById("intro-overlay");
+        const passwordScreen = document.getElementById("password-screen");
+        const loading = document.getElementById("loading");
+
+        const passwordInput = document.getElementById("password-input");
+        const passwordButton = document.getElementById("password-button");
+        const passwordError = document.getElementById("password-error");
+
+        const questionTitle = document.getElementById("question-title");
+        const questionDescription = document.getElementById("question-description");
+
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("loading-percent");
+
+        const page1 = document.getElementById("page1");
+
+        const backgroundMusic = document.getElementById("background-music");
+        const musicButton = document.getElementById("music-button");
+
+        let sedangLoading = false;
+        let musikDiputar = false;
+
+        async function putarMusik() {
+
+            try {
+                await backgroundMusic.play();
+
+                musikDiputar = true;
+                musicButton.textContent = "🎶";
+                musicButton.classList.add("playing");
+
+            } catch (error) {
+
+                musikDiputar = false;
+                musicButton.textContent = "🎵";
+                musicButton.classList.remove("playing");
+
+            }
+
+        }
+
+        function hentikanMusik() {
+
+            backgroundMusic.pause();
+
+            musikDiputar = false;
+            musicButton.textContent = "🎵";
+            musicButton.classList.remove("playing");
+
+        }
+
+        musicButton.addEventListener("click", function () {
+
+            if (musikDiputar) {
+                hentikanMusik();
+            } else {
+                putarMusik();
+            }
+
+        });
+
+        backgroundMusic.addEventListener("play", function () {
+            musikDiputar = true;
+            musicButton.textContent = "🎶";
+            musicButton.classList.add("playing");
+        });
+
+        backgroundMusic.addEventListener("pause", function () {
+            musikDiputar = false;
+            musicButton.textContent = "🎵";
+            musicButton.classList.remove("playing");
+        });
+
+        function cekPassword() {
+
+            if (sedangLoading) return;
+
+            const jawaban = passwordInput.value
+                .toLowerCase()
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean);
+
+            const namaYangBenar = [
+                "saskia",
+                "yulia",
+                "andriani"
+            ];
+
+            const tidakKosong = jawaban.length > 0;
+
+            const semuaNamaBenar = jawaban.every(
+                nama => namaYangBenar.includes(nama)
+            );
+
+            const tidakAdaDuplikat =
+                new Set(jawaban).size === jawaban.length;
+
+            if (
+                tidakKosong &&
+                semuaNamaBenar &&
+                tidakAdaDuplikat
+            ) {
+
+                sedangLoading = true;
+
+                passwordScreen.style.display = "none";
+                loading.style.display = "block";
+
+                let progress = 0;
+
+                const interval = setInterval(function () {
+
+                    progress++;
+
+                    progressBar.style.width = progress + "%";
+                    progressText.textContent = progress + "%";
+
+                    if (progress >= 100) {
+
+                        clearInterval(interval);
+
+                        setTimeout(function () {
+
+                            introOverlay.classList.add("hide");
+
+                            setTimeout(function () {
+
+                                introOverlay.style.display = "none";
+
+                                page1.classList.add("letter-start");
+
+                                putarMusik();
+
+                            }, 850);
+
+                        }, 400);
+                    }
+
+                }, 30);
+
+            } else {
+
+                introOverlay.classList.add("wrong-state");
+
+                document.querySelector(
+                    "#password-screen .intro-icon"
+                ).textContent = "😞";
+
+                questionTitle.textContent = "Salah orang";
+
+                questionDescription.style.display = "none";
+
+                document.querySelector(
+                    "#password-screen .intro-label"
+                ).style.display = "none";
+
+                passwordError.textContent =
+                    "ini bukan buat kamu 😔";
+
+                passwordInput.value = "";
+                passwordInput.focus();
+
+            }
+        }
+
+        passwordButton.addEventListener("click", cekPassword);
+
+        passwordInput.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter") {
+                cekPassword();
+            }
+
+        });
+
+        const pages = document.querySelectorAll(".page");
+
+        function tampilkanHalaman(id) {
+
+            pages.forEach(function (page) {
+                page.classList.remove("active");
+            });
+
+            document.getElementById(id).classList.add("active");
+
+        }
+
+        document.getElementById("startButton").addEventListener(
+            "click",
+            function () {
+                tampilkanHalaman("page2");
+            }
+        );
+
+        document.getElementById("nextButton").addEventListener(
+            "click",
+            function () {
+                tampilkanHalaman("page3");
+            }
+        );
+
+        document.getElementById("lastButton").addEventListener(
+            "click",
+            function () {
+                tampilkanHalaman("page4");
+            }
+        );
+
+        const heartsContainer = document.getElementById("hearts-container");
+
+        function buatHati() {
+
+            const heart = document.createElement("div");
+
+            const daftarHati = [
+                "💗",
+                "💕",
+                "💖",
+                "💘",
+                "❤️"
+            ];
+
+            heart.classList.add("floating-heart");
+
+            heart.textContent =
+                daftarHati[
+                    Math.floor(Math.random() * daftarHati.length)
+                ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (Math.random() * 15 + 15) + "px";
+
+            heart.style.animationDuration =
+                (Math.random() * 5 + 5) + "s";
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(function () {
+                heart.remove();
+            }, 10000);
+
+        }
+
+        setInterval(buatHati, 700);
+
+    });
+    </script>
+
+</body>
+</html>
